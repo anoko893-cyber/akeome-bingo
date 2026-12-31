@@ -97,7 +97,7 @@ input {
 </script>
 
 <div style="text-align:center; padding:20px; background:#fff0f6; border-radius:16px; margin:20px;">
-  <h2>🎀 Tea Party Bingo 🎀</h2>
+  <h2>🎀 akeome Bingo 🎀</h2>
   <p>今回の発表数字</p>
   <div id="called-number" style="font-size:60px; font-weight:bold; color:#d65b91;">?</div>
   <p id="draw-count">0 / 40</p>
@@ -105,4 +105,22 @@ input {
     次の数字を発表！
   </button>
 </div>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC-pELYuxfKvMgBxXpUQ2vZ5Km9_vKoPZU",
+    authDomain: "akeome-bingo.firebaseapp.com",
+    databaseURL: "https://akeome-bingo-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "akeome-bingo",
+    storageBucket: "akeome-bingo.firebasestorage.app",
+    messagingSenderId: "497138518573",
+    appId: "1:497138518573:web:2db6385434897a23d906a4",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+</script>
+</body>
 </html>
