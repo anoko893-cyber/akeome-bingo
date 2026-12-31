@@ -70,4 +70,39 @@ input {
 </section>
 
 </body>
+  <script>
+  const numbers = Array.from({ length: 75 }, (_, i) => i + 1);
+
+  // 数字をランダムにシャッフル
+  for (let i = numbers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+  }
+
+  let currentIndex = 0;
+
+  function drawNumber() {
+    if (currentIndex >= 40) {
+      alert("本日の抽選は終了です！");
+      return;
+    }
+
+    const number = numbers[currentIndex];
+    document.getElementById("called-number").textContent = number;
+    currentIndex++;
+
+    document.getElementById("draw-count").textContent =
+      currentIndex + " / 40";
+  }
+</script>
+
+<div style="text-align:center; padding:20px; background:#fff0f6; border-radius:16px; margin:20px;">
+  <h2>🎀 Tea Party Bingo 🎀</h2>
+  <p>今回の発表数字</p>
+  <div id="called-number" style="font-size:60px; font-weight:bold; color:#d65b91;">?</div>
+  <p id="draw-count">0 / 40</p>
+  <button onclick="drawNumber()" style="padding:14px 28px; background:#d65b91; color:white; border:0; border-radius:30px; font-size:18px;">
+    次の数字を発表！
+  </button>
+</div>
 </html>
